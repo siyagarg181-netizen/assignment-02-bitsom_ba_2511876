@@ -1,0 +1,36 @@
+sample_documents.json
+
+[
+  {
+    "product_id": "E1",
+    "name": "Smartphone",
+    "category": "Electronics",
+    "price": 30000,
+    "specs": {
+      "warranty_years": 2,
+      "voltage": "220V",
+      "brand": "Samsung"
+    }
+  },
+  {
+    "product_id": "C1",
+    "name": "T-Shirt",
+    "category": "Clothing",
+    "price": 800,
+    "sizes": ["S", "M", "L"],
+    "material": "Cotton",
+    "color": "Black"
+  },
+  {
+    "product_id": "G1",
+    "name": "Milk",
+    "category": "Groceries",
+    "price": 50,
+    "expiry_date": "2024-12-30",
+    "nutrition": {
+      "calories": 150,
+      "protein": "8g",
+      "fat": "5g"
+    }
+  }
+]

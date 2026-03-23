@@ -1,0 +1,15 @@
+architecture_choice.md
+
+## Architecture Recommendation
+
+A Data Lakehouse architecture is the most suitable choice for the fast-growing food delivery startup. This approach combines the flexibility of a data lake with the structured querying capabilities of a data warehouse, making it ideal for handling diverse and large-scale data.
+
+First, the startup deals with multiple types of data such as GPS logs (streaming data), customer reviews (unstructured text), payment transactions (structured data), and restaurant menu images (unstructured media). A traditional data warehouse is not well-suited for storing such heterogeneous data, whereas a data lakehouse can efficiently store all data formats in their raw form while still enabling structured analysis.
+
+Second, a data lakehouse supports both batch and real-time processing. This is crucial for the startup, as it needs real-time insights for delivery tracking and operational decisions, while also performing batch analytics for business reporting and trend analysis.
+
+Third, scalability is essential for a rapidly growing platform. A data lakehouse can scale horizontally to accommodate increasing data volume without requiring major schema redesigns, unlike traditional data warehouses.
+
+Additionally, the lakehouse architecture enables efficient querying using tools like DuckDB, allowing analysts to directly query data without complex data movement.
+
+Therefore, a data lakehouse provides the optimal balance of flexibility, scalability, and performance, making it the most appropriate architecture for this use case.

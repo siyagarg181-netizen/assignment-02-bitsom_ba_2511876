@@ -1,0 +1,64 @@
+star_schema.sql
+
+-- Dimension Tables
+
+CREATE TABLE dim_date (
+    date_id INT PRIMARY KEY,
+    full_date DATE,
+    month INT,
+    year INT
+);
+
+CREATE TABLE dim_store (
+    store_id INT PRIMARY KEY,
+    store_name VARCHAR(50)
+);
+
+CREATE TABLE dim_product (
+    product_id INT PRIMARY KEY,
+    category VARCHAR(50)
+);
+
+-- Fact Table
+
+CREATE TABLE fact_sales (
+    sale_id INT PRIMARY KEY,
+    date_id INT,
+    store_id INT,
+    product_id INT,
+    revenue INT,
+    FOREIGN KEY (date_id) REFERENCES dim_date(date_id),
+    FOREIGN KEY (store_id) REFERENCES dim_store(store_id),
+    FOREIGN KEY (product_id) REFERENCES dim_product(product_id)
+);
+
+-- Sample Cleaned Data Inserts
+
+INSERT INTO dim_date VALUES
+(1,'2023-01-01',1,2023),
+(2,'2023-02-01',2,2023),
+(3,'2023-03-01',3,2023),
+(4,'2023-04-01',4,2023),
+(5,'2023-05-01',5,2023);
+
+INSERT INTO dim_store VALUES
+(1,'Mumbai Store'),
+(2,'Delhi Store'),
+(3,'Bangalore Store');
+
+INSERT INTO dim_product VALUES
+(1,'Electronics'),
+(2,'Clothing'),
+(3,'Groceries');
+
+INSERT INTO fact_sales VALUES
+(1,1,1,1,2397),
+(2,2,2,2,6197),
+(3,3,3,1,9897),
+(4,4,1,3,5596),
+(5,5,2,1,15792),
+(6,1,3,2,450),
+(7,2,1,3,11792),
+(8,3,2,1,13693),
+(9,4,3,2,3399),
+(10,5,1,3,17844);

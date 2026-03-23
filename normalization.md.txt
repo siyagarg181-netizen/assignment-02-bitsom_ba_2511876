@@ -1,0 +1,24 @@
+normalization.md
+
+## Anomaly Analysis
+
+### Insert Anomaly
+In the dataset, new data cannot be inserted independently. For example, a new customer cannot be added unless an order exists. Every entry such as order_id "ORD2001" is tied to a customer_id like "CUST028" :contentReference[oaicite:0]{index=0}, meaning standalone customer insertion is not possible.
+
+### Update Anomaly
+Customer data is repeated across multiple rows. For instance, customer_id "CUST048" appears in multiple orders such as ORD2011, ORD2014, ORD2069, and ORD2070 :contentReference[oaicite:1]{index=1}. If any customer detail changes, it must be updated across all these rows, leading to inconsistency risks.
+
+### Delete Anomaly
+Deleting a record results in loss of important data. For example, deleting order "ORD2005" with total_amount 15792 removes all information about that transaction :contentReference[oaicite:2]{index=2}.
+
+## Normalization Justification
+
+The argument that keeping all data in a single table is simpler is understandable from a short-term perspective, but it is not suitable for maintaining data integrity and scalability. The given dataset clearly demonstrates multiple issues caused by this approach.
+
+For example, customer_id "CUST048" appears in multiple orders such as ORD2011, ORD2014, ORD2069, and ORD2070 :contentReference[oaicite:3]{index=3}. If customer-related information (such as name or city) were stored in the same table, any update would need to be applied across all these rows. This creates a high risk of update anomalies, where inconsistent data may arise if even one row is missed.
+
+Similarly, the dataset shows that each order entry combines multiple types of information such as customer, order details, and transaction values. This makes insert operations inefficient. For instance, a new customer cannot be added without creating an order record, which is a clear insert anomaly.
+
+Delete anomalies are also evident. If a high-value order like ORD2005 (total_amount = 15792) is deleted :contentReference[oaicite:4]{index=4}, all information associated with that transaction is lost, even if it is important for analysis.
+
+Normalization resolves these issues by separating data into logical tables such as Customers and Orders. This reduces redundancy, ensures consistency, and allows independent data operations. Therefore, normalization is not over-engineering but a necessary design practice for reliable and scalable database systems.

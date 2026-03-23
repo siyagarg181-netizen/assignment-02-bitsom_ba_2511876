@@ -1,0 +1,11 @@
+vector_db_reflection.md
+
+## Vector DB Use Case
+
+A traditional keyword-based search system is not sufficient for searching large legal contracts using natural language queries. Keyword-based systems rely on exact word matching, which means they only return results when the query terms directly match the words in the document. However, legal documents often use complex and varied language. For example, a user searching for “termination clauses” may not retrieve relevant sections labeled as “conditions for ending the agreement,” even though both refer to the same concept. This limitation reduces the effectiveness of keyword-based search in understanding context and meaning.
+
+Vector databases address this problem by enabling semantic search using embeddings. In this approach, each section of the contract is converted into a vector representation that captures its meaning rather than just the words used. Similarly, when a user inputs a query in plain English, it is also transformed into a vector.
+
+The system then compares the query vector with document vectors using similarity measures such as cosine similarity to identify the most relevant sections. This allows retrieval of contextually similar information even when the exact keywords do not match.
+
+Therefore, vector databases play a crucial role in enabling intelligent and context-aware search systems. They significantly improve accuracy and usability when dealing with large, complex text data such as legal contracts, making them far more effective than traditional keyword-based approaches.

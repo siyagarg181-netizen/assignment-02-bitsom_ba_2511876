@@ -1,0 +1,21 @@
+design_justification.md
+
+## Storage Systems
+
+The system uses a combination of specialized storage systems to address the four core goals of the hospital network. A relational database (MySQL) is used for storing patient records, admissions, and treatment history, as it ensures strong consistency, ACID properties, and reliability for transactional operations. For generating monthly reports such as bed occupancy and department-wise costs, a data warehouse is used because it supports structured queries, aggregations, and historical analysis efficiently.
+
+A data lake is used to store raw and unstructured data, including ICU device logs, real-time vitals, and medical images. This allows the system to handle large volumes of diverse data without strict schema constraints. For enabling natural language queries by doctors, a vector database is used to store embeddings of patient records and clinical notes. This allows semantic search, enabling the system to retrieve relevant information even when the wording of the query differs from stored data.
+
+Additionally, real-time vitals from ICU devices are streamed into the system using a streaming pipeline, ensuring low-latency data availability for monitoring and prediction tasks.
+
+## OLTP vs OLAP Boundary
+
+The OLTP system consists of the MySQL database, which handles day-to-day transactional operations such as patient registration, updates, and treatment records. This system prioritizes consistency and quick write operations. The OLAP system begins at the data warehouse, where data is transformed and loaded from the OLTP system and other sources through ETL processes.
+
+The boundary between OLTP and OLAP is defined by this ETL layer. Data from transactional systems is periodically extracted, cleaned, and loaded into the data warehouse for analytical processing. The data lake also supports analytical workloads by storing raw data for advanced analytics and machine learning. This separation ensures that analytical queries do not impact the performance of transactional systems.
+
+## Trade-offs
+
+A key trade-off in this architecture is increased complexity due to the use of multiple storage systems, including a relational database, data warehouse, data lake, and vector database. This increases the effort required for integration, maintenance, and data governance. However, this complexity is necessary to meet diverse requirements such as real-time processing, large-scale analytics, and semantic search.
+
+To mitigate this, a centralized data orchestration layer can be implemented to manage data pipelines and ensure smooth data flow between systems. Additionally, using managed cloud services can reduce operational overhead, improve scalability, and simplify maintenance. This approach balances performance, flexibility, and scalability while keeping the system manageable.

@@ -1,0 +1,15 @@
+etl_notes.md
+
+## ETL Decisions
+
+### Decision 1 — Date Standardization
+Problem: The dataset contains dates such as "2023-05-20", "2023-08-22", and others across different formats and months. Direct usage makes aggregation difficult.
+Resolution: All dates were standardized into a consistent YYYY-MM-DD format and mapped into a date dimension table with extracted month and year for analysis.
+
+### Decision 2 — Handling Status Inconsistency
+Problem: The dataset includes multiple order statuses such as "delivered", "shipped", "processing", and "cancelled". These variations can create inconsistency during reporting.
+Resolution: Status values were standardized and cleaned to ensure uniform categorization across the dataset.
+
+### Decision 3 — Managing High Value Transactions
+Problem: Some transactions have very high total_amount values such as 17844 (ORD2041) and 20190 (ORD2059), which can skew analysis.
+Resolution: These values were retained as they represent real business activity but were considered during aggregation to ensure accurate interpretation of trends.

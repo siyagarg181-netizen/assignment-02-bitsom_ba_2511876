@@ -1,0 +1,11 @@
+rdbms_vs_nosql.md
+
+## Database Recommendation
+
+For a healthcare startup building a patient management system, MySQL is generally the more appropriate choice due to its strong adherence to ACID properties. ACID (Atomicity, Consistency, Isolation, Durability) ensures that all transactions are processed reliably and that critical data remains accurate and consistent. In healthcare systems, where patient records, prescriptions, and billing information are involved, maintaining strict consistency is essential, as any inconsistency can lead to serious consequences.
+
+MongoDB, in contrast, follows BASE properties (Basically Available, Soft state, Eventually consistent), which prioritize availability and scalability over strict consistency. According to the CAP theorem, a distributed system can only guarantee two out of three properties: Consistency, Availability, and Partition tolerance. MongoDB typically prioritizes Availability and Partition tolerance, which can lead to eventual consistency. While this is suitable for large-scale applications, it may not be ideal for core healthcare systems where immediate consistency is critical.
+
+However, if the system also includes a fraud detection module, the recommendation may evolve. Fraud detection requires analyzing large volumes of data, detecting patterns, and processing semi-structured or streaming data. MongoDB is well-suited for such use cases due to its flexible schema and scalability.
+
+Therefore, a hybrid approach is recommended. MySQL should be used for core transactional healthcare data to ensure reliability and consistency, while MongoDB can be used for fraud detection and analytics where flexibility and scalability are more important. This combination provides the best balance between data integrity and performance.
